@@ -150,7 +150,7 @@ for (const p of pages) {
   const hi = await (await get("/hi/", "text/markdown")).text();
   check(hi.includes("डॉ. केशव अग्रवाल") && /[\u0900-\u097F]{10,}/.test(hi), "hindi intact");
   const idx = await (await get("/", "text/markdown")).text();
-  check(idx.includes('title: "Urologist in Ghaziabad & Noida | Dr. Keshav Agarwal"'), "index title raw &");
+  check(idx.includes('title: "Dr. Keshav Agarwal, Urologist in Ghaziabad & Noida | Uro-Clinic"'), "index title raw &");
 }
 // 5. 404 arm: markdown body, 404 status, no frontmatter, noindex backstop
 {

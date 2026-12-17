@@ -151,6 +151,12 @@ def run(root: Path):
         "404":            root / "404.html",
         "hi_index":       root / "hi" / "index.html",
         "hi_treatments":  root / "hi" / "treatments.html",
+        "kidney_stones":  root / "kidney-stones.html",
+        "prostate":       root / "prostate.html",
+        "robotic":        root / "robotic-kidney-transplant.html",
+        "hi_kidney_stones": root / "hi" / "kidney-stones.html",
+        "hi_prostate":    root / "hi" / "prostate.html",
+        "hi_robotic":     root / "hi" / "robotic-kidney-transplant.html",
     }
     texts = {k: read(v) for k, v in pages.items()}
 
@@ -184,7 +190,8 @@ def run(root: Path):
 
     # Script deferral: 4 defers on the 5 page files; 404 unchanged at 1
     S.section("Phase 1 / script deferral")
-    for name in ("index", "treatments", "experience", "credentials", "privacy"):
+    for name in ("index", "treatments", "experience", "credentials", "privacy",
+                 "kidney_stones", "prostate", "robotic"):
         n = len(re.findall(r'\bdefer\b', texts[name]))
         S.check(n == 4, f"{name}.html has exactly 4 defer attrs", f"got {n}")
     n404 = len(re.findall(r'\bdefer\b', texts["404"]))
@@ -208,18 +215,23 @@ def run(root: Path):
     # alignment (2026-07-29). Content review dates on MedicalWebPage stay on
     # their own timeline (still 2026-07-20 below).
     lastmods = re.findall(r'<lastmod>([^<]+)</lastmod>', sm)
-    S.check(bool(lastmods) and all(lm == "2026-07-29" for lm in lastmods),
-            "every sitemap <lastmod> is 2026-07-29",
+    S.check(bool(lastmods) and all(lm == "2026-12-17" for lm in lastmods),
+            "every sitemap <lastmod> is 2026-12-17",
             str(lastmods))
+    S.check("hero-front-1600.webp" not in sm.split("<loc>https://uro-care.com/credentials</loc>")[1].split("<url>")[0]
+            if "<loc>https://uro-care.com/credentials</loc>" in sm else False,
+            "credentials sitemap entry has no hero-front-1600 image")
 
     # =================== Phase 2: social-card parity =================== #
     S.section("Phase 2: social-card parity")
-    for name in ("index", "treatments", "experience", "credentials", "privacy"):
+    for name in ("index", "treatments", "experience", "credentials", "privacy",
+                 "kidney_stones", "prostate", "robotic"):
         S.check('og-front-1200.webp' in texts[name],
                 f"{name}.html uses og-front-1200.webp")
     S.check('og-front-1200.webp' not in texts["404"],
             "404.html has no og card (noindex, excluded)")
-    for name in ("index", "treatments", "experience", "credentials", "privacy"):
+    for name in ("index", "treatments", "experience", "credentials", "privacy",
+                 "kidney_stones", "prostate", "robotic"):
         meta = re.search(
             r'<meta property="og:image" content="([^"]+)"[^>]*>'
             r'\s*<meta property="og:image:width" content="(\d+)">'
@@ -252,7 +264,8 @@ def run(root: Path):
             f"all {total_blocks} ld+json blocks parse",
             "; ".join(parse_failures))
     # #physician @id present on experience/credentials/treatments
-    for name in ("experience", "credentials", "treatments"):
+    for name in ("experience", "credentials", "treatments",
+                 "kidney_stones", "prostate", "robotic"):
         S.check('"@id": "https://uro-care.com/#physician"' in texts[name],
                 f"{name}.html references canonical #physician @id")
     # experience/credentials mainEntity is Physician (not Person)
@@ -337,7 +350,8 @@ def run(root: Path):
     # wrong English string. The treatments "Last reviewed" edit was the one risk
     # flagged in the plan; this guards the general invariant across ~200 attrs.
     S.section("Phase 3 / i18n attribute-pair sync (inv. 3)")
-    for name in ("index", "treatments", "experience", "credentials", "privacy"):
+    for name in ("index", "treatments", "experience", "credentials", "privacy",
+                 "kidney_stones", "prostate", "robotic"):
         t = texts[name]
         mismatches = [(en, inner) for en, inner in i18n_en_pairs(t)
                       if en != inner]
@@ -348,7 +362,7 @@ def run(root: Path):
 
     # =================== Phase 4: Hindi pages + hreflang =================== #
     S.section("Phase 4: Hindi /hi/ pages")
-    for name in ("hi_index", "hi_treatments"):
+    for name in ("hi_index", "hi_treatments", "hi_kidney_stones", "hi_prostate", "hi_robotic"):
         t = texts[name]
         S.check('<html lang="hi-IN" class="lang-hi">' in t,
                 f"{name} has static <html lang=hi-IN class=lang-hi>")
@@ -377,7 +391,10 @@ def run(root: Path):
     # Canonical/og:url/sitemap-loc triple agreement (inv. 1) for new pages
     S.section("Phase 4 / URL-shape consistency (inv. 1)")
     for name, canon in (("hi_index", "https://uro-care.com/hi/"),
-                        ("hi_treatments", "https://uro-care.com/hi/treatments")):
+                        ("hi_treatments", "https://uro-care.com/hi/treatments"),
+                        ("hi_kidney_stones", "https://uro-care.com/hi/kidney-stones"),
+                        ("hi_prostate", "https://uro-care.com/hi/prostate"),
+                        ("hi_robotic", "https://uro-care.com/hi/robotic-kidney-transplant")):
         t = texts[name]
         c = re.search(r'<link rel="canonical" href="([^"]+)"', t)
         o = re.search(r'<meta property="og:url" content="([^"]+)"', t)
@@ -392,7 +409,8 @@ def run(root: Path):
     # Without this, a canonical/og:url divergence on an English page would pass
     # silently. 404 excluded (noindex, no canonical). Public URLs are the
     # Cloudflare Pretty URL 200 form (no .html); on-disk files remain *.html.
-    for name in ("index", "treatments", "experience", "credentials", "privacy"):
+    for name in ("index", "treatments", "experience", "credentials", "privacy",
+                 "kidney_stones", "prostate", "robotic"):
         t = texts[name]
         c = re.search(r'<link rel="canonical" href="([^"]+)"', t)
         o = re.search(r'<meta property="og:url" content="([^"]+)"', t)
@@ -439,6 +457,12 @@ def run(root: Path):
         ("hi-IN", "https://uro-care.com/hi/treatments"),
         ("x-default", "https://uro-care.com/treatments"),
     }
+    def pair_expected(en_path):
+        return {
+            ("en-IN", f"https://uro-care.com/{en_path}"),
+            ("hi-IN", f"https://uro-care.com/hi/{en_path}"),
+            ("x-default", f"https://uro-care.com/{en_path}"),
+        }
     home_en = page_alt_set(root / "index.html")
     home_hi = page_alt_set(root / "hi" / "index.html")
     treat_en = page_alt_set(root / "treatments.html")
@@ -455,6 +479,17 @@ def run(root: Path):
             str(treat_page))
     S.check(treat_sm == treat_expected, "treatments cluster sitemap == expected",
             str(treat_sm))
+    for slug in ("kidney-stones", "prostate", "robotic-kidney-transplant"):
+        expected = pair_expected(slug)
+        en_set = page_alt_set(root / f"{slug}.html")
+        hi_set = page_alt_set(root / "hi" / f"{slug}.html")
+        sm_set = sm_alt_set(f"https://uro-care.com/{slug}") | sm_alt_set(
+            f"https://uro-care.com/hi/{slug}")
+        S.check(en_set == expected and hi_set == expected,
+                f"{slug} cluster: both pages emit the full reciprocal set",
+                f"en={en_set} hi={hi_set}")
+        S.check(sm_set == expected, f"{slug} cluster sitemap == expected",
+                str(sm_set))
     # Per-side reciprocity (inv. 4): within each cluster, every page that
     # participates must emit the SAME alternate set as its counterpart. The union
     # checks above would still pass if one page silently dropped an entry that the
@@ -489,13 +524,15 @@ def run(root: Path):
     S.check(bm_versions == {"2026072001"},
             "single banner-manager.js version across all referencing files",
             str(bm_versions))
-    S.check(len(bm_refs) == 7,
-            "banner-manager.js referenced in exactly 7 files",
+    S.check(len(bm_refs) == 13,
+            "banner-manager.js referenced in exactly 13 files",
             f"got {len(bm_refs)}: {[f for f, _ in bm_refs]}")
 
     # FAQ parity (inv. 8): every FAQ answer text appears verbatim in body
     S.section("Phase 8 / FAQ text parity (inv. 8)")
-    for name in ("index", "treatments", "hi_index", "hi_treatments"):
+    for name in ("index", "treatments", "hi_index", "hi_treatments",
+                 "kidney_stones", "prostate", "robotic",
+                 "hi_kidney_stones", "hi_prostate", "hi_robotic"):
         t = texts[name]
         body = body_text(t)
         faq_answers = []
@@ -537,7 +574,7 @@ def run(root: Path):
 
     # /hi/ nav links point to Hindi counterparts where they exist
     S.section("Phase 4 / hi nav points to hi counterparts")
-    for name in ("hi_index", "hi_treatments"):
+    for name in ("hi_index", "hi_treatments", "hi_kidney_stones", "hi_prostate", "hi_robotic"):
         t = texts[name]
         # home link -> /hi/
         S.check(re.search(r'href="/hi/"', t) is not None,
@@ -565,6 +602,12 @@ def run(root: Path):
         "https://uro-care.com/experience",
         "https://uro-care.com/treatments",
         "https://uro-care.com/hi/treatments",
+        "https://uro-care.com/kidney-stones",
+        "https://uro-care.com/hi/kidney-stones",
+        "https://uro-care.com/prostate",
+        "https://uro-care.com/hi/prostate",
+        "https://uro-care.com/robotic-kidney-transplant",
+        "https://uro-care.com/hi/robotic-kidney-transplant",
         "https://uro-care.com/privacy",
     ]
     for url in indexable:
@@ -641,10 +684,10 @@ def run(root: Path):
         for m in re.finditer(r'styles\.css\?v=(\d+)', read(p)):
             css_refs.append((str(p), m.group(1)))
     css_versions = {v for _, v in css_refs}
-    S.check(css_versions == {"2026072001"},
-            "single styles.css version across all 8 pages", str(css_versions))
-    S.check(len(css_refs) == 8,
-            "styles.css referenced in exactly 8 files", f"got {len(css_refs)}")
+    S.check(css_versions == {"2026121701"},
+            "single styles.css version across all pages", str(css_versions))
+    S.check(len(css_refs) == 14,
+            "styles.css referenced in exactly 14 files", f"got {len(css_refs)}")
 
     # CSP no longer references fonts but still covers the maps iframe origin
     S.section("Phase 5 / CSP completeness (inv. 7)")
@@ -653,6 +696,26 @@ def run(root: Path):
     S.check("fonts.googleapis.com" not in headers
             and "fonts.gstatic.com" not in headers,
             "CSP drops both Google Fonts origins")
+    S.check("https://static.cloudflareinsights.com" in headers,
+            "CSP script-src allows static.cloudflareinsights.com")
+    S.check("https://cloudflareinsights.com" in headers,
+            "CSP connect-src allows cloudflareinsights.com")
+    S.check((root / "favicon.ico").exists(), "favicon.ico exists")
+    S.check((root / "apple-touch-icon.png").exists(), "apple-touch-icon.png exists")
+    S.check('href="/favicon.ico"' in texts["index"]
+            and 'rel="apple-touch-icon"' in texts["index"],
+            "index links favicon.ico and apple-touch-icon")
+    S.check('Dr. Keshav Agarwal, Urologist in Ghaziabad' in texts["index"]
+            and texts["index"].split("<title>", 1)[1].startswith("Dr. Keshav Agarwal"),
+            "English homepage title leads with the doctor's name")
+    S.check(texts["hi_index"].split("<title>", 1)[1].startswith("डॉ. केशव अग्रवाल"),
+            "Hindi homepage title leads with the doctor's name")
+    S.check('href="/hi/"' in texts["index"] and 'class="lang-toggle"' in texts["index"],
+            "English homepage has crawlable /hi/ language link")
+    S.check('href="/kidney-stones"' in texts["treatments"]
+            and 'href="/prostate"' in texts["treatments"]
+            and 'href="/robotic-kidney-transplant"' in texts["treatments"],
+            "treatments hub links to dedicated EN treatment pages")
 
     # =================== Markdown for Agents (DIY) / Phase 1 =================== #
     # Edge wiring: Worker activation flags NESTED under assets (top-level keys
@@ -1025,8 +1088,12 @@ def run(root: Path):
     llms_urls = re.findall(r'\(https://uro-care\.com(/[^)]*)\)', llms)
     S.check(set(llms_urls) == {"/", "/treatments", "/credentials",
                                "/experience", "/privacy", "/hi/",
-                               "/hi/treatments"},
-            "llms.txt lists exactly the 7 sitemap URLs",
+                               "/hi/treatments",
+                               "/kidney-stones", "/hi/kidney-stones",
+                               "/prostate", "/hi/prostate",
+                               "/robotic-kidney-transplant",
+                               "/hi/robotic-kidney-transplant"},
+            "llms.txt lists exactly the sitemap URLs",
             str(sorted(set(llms_urls))))
     S.check("```" not in llms, "llms.txt is fence-free (v2 prose rule)")
     S.check(re.search(r'^# Agents: see /llms\.txt\s*$', read(root / "robots.txt"),

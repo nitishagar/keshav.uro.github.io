@@ -981,6 +981,7 @@ a {
     margin-bottom: 0.5rem;
 }
 
+.publication-item h3,
 .publication-item h4 {
     font-size: 1.1rem;
     color: var(--primary-color);
@@ -1665,6 +1666,7 @@ a {
     border-left: 4px solid var(--accent-burgundy);
 }
 
+.principle-item h3,
 .principle-item h4 {
     font-size: 1.1rem;
     color: var(--primary-color);
@@ -2432,6 +2434,7 @@ a {
 /* Language toggle — burgundy pill matching site CTAs */
 .lang-toggle {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
@@ -2480,4 +2483,11 @@ html.lang-hi body {
     align-self: flex-start;
     margin-top: 0.25rem;
   }
+}
+
+a.lang-toggle {
+  color: #fff;
+}
+a.lang-toggle:visited {
+  color: #fff;
 }

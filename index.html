@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#1e3a5f">
 
     <!-- Primary Meta Tags -->
-    <title>Urologist in Ghaziabad & Noida | Dr. Keshav Agarwal</title>
-    <meta name="title" content="Urologist in Ghaziabad & Noida | Dr. Keshav Agarwal">
+    <title>Dr. Keshav Agarwal, Urologist in Ghaziabad & Noida | Uro-Clinic</title>
+    <meta name="title" content="Dr. Keshav Agarwal, Urologist in Ghaziabad & Noida | Uro-Clinic">
     <meta name="description" content="Dr. Keshav Agarwal — AIIMS dual gold medalist urologist in Ghaziabad & Noida. Robotic surgery, kidney transplant, stones and prostate treatment.">
     <meta name="author" content="Dr. Keshav Agarwal">
     <meta name="robots" content="index, follow">
@@ -23,7 +23,7 @@
     <!-- Open Graph Tags -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://uro-care.com/">
-    <meta property="og:title" content="Urologist in Ghaziabad & Noida | Dr. Keshav Agarwal">
+    <meta property="og:title" content="Dr. Keshav Agarwal, Urologist in Ghaziabad & Noida | Uro-Clinic">
     <meta property="og:description" content="Dr. Keshav Agarwal — AIIMS dual gold medalist urologist in Ghaziabad & Noida. Robotic surgery, kidney transplant, stones and prostate treatment.">
     <meta property="og:image" content="https://uro-care.com/images/og-front-1200.webp">
     <meta property="og:image:width" content="1200">
@@ -34,11 +34,13 @@
 
     <!-- Twitter Card Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Urologist in Ghaziabad & Noida | Dr. Keshav Agarwal">
+    <meta name="twitter:title" content="Dr. Keshav Agarwal, Urologist in Ghaziabad & Noida | Uro-Clinic">
     <meta name="twitter:description" content="AIIMS dual gold medalist. Robotic surgery, kidney transplant, stones and prostate care. Ghaziabad & Noida.">
     <meta name="twitter:image" content="https://uro-care.com/images/og-front-1200.webp">
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2026072001">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -171,7 +173,8 @@
             "longitude": "77.4538"
         },
         "sameAs": [
-            "https://www.linkedin.com/in/keshav-agarwal-25ab6b80/"
+            "https://www.linkedin.com/in/keshav-agarwal-25ab6b80/",
+            "https://share.google/tQamBUAOrzYsGQvau"
         ]
     },
     {
@@ -320,10 +323,11 @@
     }
     </script>
 
-    <link rel="preload" as="image" href="images/hero-front-1024.avif" type="image/avif" fetchpriority="high"
-          imagesrcset="images/hero-front-640.avif 640w, images/hero-front-1024.avif 1024w, images/hero-front-1600.avif 1600w"
-          imagesizes="(max-width: 800px) 100vw, 600px">
-    <link rel="stylesheet" href="styles.css?v=2026072001">
+    <link rel="preload" as="image" href="images/hero-front-640.avif" type="image/avif" fetchpriority="high" media="(max-width: 800px)">
+    <link rel="preload" as="image" href="images/hero-front-1024.avif" type="image/avif" fetchpriority="high" media="(min-width: 801px)"
+          imagesrcset="images/hero-front-1024.avif 1024w, images/hero-front-1600.avif 1600w"
+          imagesizes="600px">
+    <link rel="stylesheet" href="styles.css?v=2026121701">
 </head>
 <body>
     <a href="#main-content" class="skip-link" data-i18n-en="Skip to main content" data-i18n-hi="मुख्य सामग्री पर जाएं">Skip to main content</a>
@@ -338,7 +342,7 @@
                 <li><a href="/experience" data-i18n-en="Experience" data-i18n-hi="अनुभव">Experience</a></li>
                 <li><a href="/treatments" data-i18n-en="Treatments" data-i18n-hi="उपचार">Treatments</a></li>
                 <li><a href="#contact" class="cta-button" data-i18n-en="Contact" data-i18n-hi="संपर्क">Contact</a></li>
-                <li><button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" aria-label="Switch language" data-i18n-en="हिंदी" data-i18n-hi="English">हिंदी</button></li>
+                <li><a href="/hi/" class="lang-toggle" id="lang-toggle" hreflang="hi-IN" lang="hi" onclick="try{localStorage.setItem('uro-lang','hi')}catch(e){}">हिंदी</a></li>
             </ul>
             <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">☰</button>
         </div>
@@ -350,9 +354,11 @@
         <div class="container hero-container">
             <div class="hero-image-wrapper">
                 <picture>
-                    <source type="image/avif" srcset="images/hero-front-640.avif 640w, images/hero-front-1024.avif 1024w, images/hero-front-1600.avif 1600w" sizes="(max-width: 800px) 100vw, 600px">
-                    <source type="image/webp" srcset="images/hero-front-640.webp 640w, images/hero-front-1024.webp 1024w, images/hero-front-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 600px">
-                    <img src="images/hero-front-1024.webp" alt="Dr. Keshav Agarwal - Consultant Urologist at Kailash Hospital & Uro-Clinic" class="hero-image" loading="eager" fetchpriority="high" decoding="async" width="2128" height="3190">
+                    <source media="(max-width: 800px)" type="image/avif" srcset="images/hero-front-640.avif">
+                    <source media="(max-width: 800px)" type="image/webp" srcset="images/hero-front-640.webp">
+                    <source type="image/avif" srcset="images/hero-front-1024.avif 1024w, images/hero-front-1600.avif 1600w" sizes="600px">
+                    <source type="image/webp" srcset="images/hero-front-1024.webp 1024w, images/hero-front-1600.webp 1600w" sizes="600px">
+                    <img src="images/hero-front-640.webp" alt="Dr. Keshav Agarwal - Consultant Urologist at Kailash Hospital & Uro-Clinic" class="hero-image" loading="eager" fetchpriority="high" decoding="async" width="2128" height="3190">
                 </picture>
             </div>
             <div class="hero-content">
@@ -415,9 +421,11 @@
                 </div>
                 <div class="about-image image-zoom">
                     <picture>
-                        <source type="image/avif" srcset="images/desk-ipad-640.avif 640w, images/desk-ipad-1024.avif 1024w" sizes="(max-width: 800px) 100vw, 500px">
-                        <source type="image/webp" srcset="images/desk-ipad-640.webp 640w, images/desk-ipad-1024.webp 1024w" sizes="(max-width: 800px) 100vw, 500px">
-                        <img src="images/desk-ipad-1024.webp"
+                        <source media="(max-width: 800px)" type="image/avif" srcset="images/desk-ipad-640.avif">
+                        <source media="(max-width: 800px)" type="image/webp" srcset="images/desk-ipad-640.webp">
+                        <source type="image/avif" srcset="images/desk-ipad-1024.avif" sizes="500px">
+                        <source type="image/webp" srcset="images/desk-ipad-1024.webp" sizes="500px">
+                        <img src="images/desk-ipad-640.webp"
                              alt="Dr. Keshav Agarwal explaining urological conditions to patients using advanced digital technology"
                              class="feature-image" loading="lazy" decoding="async" width="2853" height="2447">
                     </picture>
@@ -593,12 +601,12 @@
                 </div>
                 <div class="expertise-item scale-in animate-card">
                     <div class="expertise-icon">🫘</div>
-                    <h3><a href="/treatments#kidney-transplant" style="color: inherit; text-decoration: none;" data-i18n-en="Kidney Transplantation" data-i18n-hi="गुर्दा प्रत्यारोपण">Kidney Transplantation</a></h3>
+                    <h3><a href="/robotic-kidney-transplant" style="color: inherit; text-decoration: none;" data-i18n-en="Kidney Transplantation" data-i18n-hi="गुर्दा प्रत्यारोपण">Kidney Transplantation</a></h3>
                     <p>Specialized in both extraperitoneal and transperitoneal robot-assisted kidney transplant techniques</p>
                 </div>
                 <div class="expertise-item scale-in animate-card">
                     <div class="expertise-icon">💎</div>
-                    <h3><a href="/treatments#kidney-stones" style="color: inherit; text-decoration: none;" data-i18n-en="Kidney Stone Disease" data-i18n-hi="गुर्दे की पथरी">Kidney Stone Disease</a></h3>
+                    <h3><a href="/kidney-stones" style="color: inherit; text-decoration: none;" data-i18n-en="Kidney Stone Disease" data-i18n-hi="गुर्दे की पथरी">Kidney Stone Disease</a></h3>
                     <p>Innovative cranio-caudal bull's eye technique for percutaneous nephrolithotomy (PCNL)</p>
                 </div>
                 <div class="expertise-item scale-in animate-card">
@@ -629,19 +637,19 @@
                     </p>
                     <div class="care-principles">
                         <div class="principle-item">
-                            <h4>🎯 Evidence-Based Treatment</h4>
+                            <h3>🎯 Evidence-Based Treatment</h3>
                             <p>Every recommendation is grounded in the latest medical research and international best practices</p>
                         </div>
                         <div class="principle-item">
-                            <h4>🤝 Collaborative Decision-Making</h4>
+                            <h3>🤝 Collaborative Decision-Making</h3>
                             <p>Patients are active partners in their care, with full transparency about all treatment options</p>
                         </div>
                         <div class="principle-item">
-                            <h4>⚡ Advanced Technology</h4>
+                            <h3>⚡ Advanced Technology</h3>
                             <p>Utilizing cutting-edge robotic and minimally invasive techniques for optimal outcomes</p>
                         </div>
                         <div class="principle-item">
-                            <h4>💚 Holistic Care</h4>
+                            <h3>💚 Holistic Care</h3>
                             <p>Addressing not just the medical condition but also the emotional and practical aspects of treatment</p>
                         </div>
                     </div>
@@ -802,7 +810,11 @@
                 <a href="/credentials" data-i18n-en="Credentials" data-i18n-hi="योग्यताएं">Credentials</a>
                 <a href="/experience" data-i18n-en="Experience" data-i18n-hi="अनुभव">Experience</a>
                 <a href="/treatments" data-i18n-en="Treatments" data-i18n-hi="उपचार">Treatments</a>
+                <a href="/kidney-stones">Kidney stones</a>
+                <a href="/prostate">Prostate / BPH</a>
+                <a href="/robotic-kidney-transplant">Robotic transplant</a>
                 <a href="/privacy" data-i18n-en="Privacy Policy" data-i18n-hi="गोपनीयता नीति">Privacy Policy</a>
+                <a href="/hi/" hreflang="hi-IN" lang="hi">हिंदी</a>
             </nav>
             <div class="footer-content">
                 <p>&copy; 2026 Dr. Keshav Agarwal. M.Ch. Urology (AIIMS), MRCS. All rights reserved.</p>
@@ -815,7 +827,7 @@
     </footer>
     <script src="banner-manager.js?v=2026072001" defer></script>
     <script src="script.js?v=2026050201" defer></script>
-    <script src="i18n.js?v=2026050202" defer></script>
+    <script src="i18n.js?v=2026121701" defer></script>
     <script src="animations.js?v=2026050201" defer></script>
 </body>
 </html>
