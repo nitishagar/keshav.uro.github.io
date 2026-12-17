@@ -6,8 +6,14 @@
 
 - [Home](https://uro-care.com/): practice overview, expertise, locations, FAQ and contact.
 - [Treatments](https://uro-care.com/treatments): kidney stones, prostate, robotic transplant, urological oncology.
+- [Kidney stones](https://uro-care.com/kidney-stones): PCNL, RIRS, ESWL and laser lithotripsy in Ghaziabad and Noida.
+- [Prostate / BPH](https://uro-care.com/prostate): enlarged prostate and prostate cancer care.
+- [Robotic kidney transplant](https://uro-care.com/robotic-kidney-transplant): robot-assisted transplant and EP-RAKT at Kailash Hospital, Noida.
 - [Credentials](https://uro-care.com/credentials): qualifications, gold medals, fellowship and memberships.
 - [Experience](https://uro-care.com/experience): positions, timeline, research and publications.
 - [Privacy](https://uro-care.com/privacy): privacy policy.
 - [Home (Hindi)](https://uro-care.com/hi/): मुख्य पृष्ठ — परिचय, विशेषज्ञता, स्थान और संपर्क।
 - [Treatments (Hindi)](https://uro-care.com/hi/treatments): उपचार — पथरी, प्रोस्टेट, प्रत्यारोपण।
+- [Kidney stones (Hindi)](https://uro-care.com/hi/kidney-stones): Ghaziabad और नोएडा में गुर्दे की पथरी का उपचार।
+- [Prostate (Hindi)](https://uro-care.com/hi/prostate): Ghaziabad में प्रोस्टेट और BPH उपचार।
+- [Robotic transplant (Hindi)](https://uro-care.com/hi/robotic-kidney-transplant): नोएडा में रोबोटिक गुर्दा प्रत्यारोपण।

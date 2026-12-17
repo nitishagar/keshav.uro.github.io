@@ -19,10 +19,23 @@
   }
 
   function init() {
+    const toggle = document.getElementById('lang-toggle');
+    // Dedicated /hi/ pages are the indexed Hindi documents. Crawlable <a>
+    // switchers navigate between them. Do not overlay Hindi onto English URLs
+    // from localStorage (that hid /hi/ from crawlers). Keep in-place swap only
+    // when the control is still a button.
+    if (toggle && toggle.tagName === 'A') {
+      const dest = (toggle.getAttribute('href') || '');
+      const goingHi = dest.indexOf('/hi') === 0;
+      toggle.setAttribute('aria-pressed', String(goingHi));
+      toggle.addEventListener('click', function () {
+        try { localStorage.setItem(STORAGE_KEY, goingHi ? 'hi' : 'en'); } catch (e) {}
+      });
+      return;
+    }
     let saved = 'en';
     try { saved = localStorage.getItem(STORAGE_KEY) || 'en'; } catch (e) {}
     apply(saved);
-    const toggle = document.getElementById('lang-toggle');
     if (toggle) toggle.addEventListener('click', function () {
       apply(root.classList.contains('lang-hi') ? 'en' : 'hi');
     });
