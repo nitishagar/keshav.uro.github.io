@@ -1152,6 +1152,29 @@ def run(root: Path):
                     for line in redirects.splitlines()
                     if line.strip() and not line.startswith("#")),
             "no _redirects rule intercepts /.well-known/*")
+    S.section("Poppy / RFC 9728 resource metadata (no issuer)")
+    prm_path = root / ".well-known" / "oauth-protected-resource"
+    S.check(prm_path.exists(), "oauth-protected-resource exists")
+    prm = None
+    if prm_path.exists():
+        try:
+            prm = json.loads(read(prm_path))
+            S.check(True, "oauth-protected-resource parses as JSON")
+        except ValueError as e:
+            S.check(False, "oauth-protected-resource parses as JSON", str(e))
+    if prm is not None:
+        S.check(prm.get("resource") == "https://uro-care.com",
+                "resource is exactly https://uro-care.com")
+        S.check("authorization_servers" not in prm,
+                "no authorization_servers (no issuer, spec 3.2)")
+    m = re.search(r'^/\.well-known/oauth-protected-resource\s*\n((?:  .*\n)+)',
+                  headers, re.M)
+    S.check(m is not None and re.search(r'^  Content-Type: application/json; charset=utf-8\s*$',
+                                        m.group(1), re.M) is not None,
+            "_headers resource-metadata block sets exact Content-Type")
+    S.check(m is not None and re.search(r'^  Cache-Control: public, max-age=3600\s*$',
+                                        m.group(1), re.M) is not None,
+            "_headers resource-metadata block sets exact Cache-Control")
 
     return S.summary()
 

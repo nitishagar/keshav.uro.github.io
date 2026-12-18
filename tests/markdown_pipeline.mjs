@@ -84,12 +84,16 @@ function assetsFetch(input) {
     "/hi/treatments": "hi/treatments.html",
     "/styles.css": "styles.css", "/banners.json": "banners.json",
     "/llms.txt": "llms.txt", "/sitemap.xml": "sitemap.xml",
-    "/.well-known/poppy.json": ".well-known/poppy.json" };
+    "/.well-known/poppy.json": ".well-known/poppy.json",
+    "/.well-known/oauth-protected-resource": ".well-known/oauth-protected-resource" };
   const file = map[path];
   if (!file || !existsSync(join(ROOT, file)))
     return new Response(readFileSync(join(ROOT, "404.html")), { status: 404, headers: { "Content-Type": "text/html" } });
   const body = readFileSync(join(ROOT, file));
-  const ct = file.endsWith(".css") ? "text/css" : file.endsWith(".json") ? "application/json"
+  // Extensionless oauth-protected-resource has no MIME by extension; the fake
+  // mirrors the _headers Content-Type rule (live curl is the oracle for it).
+  const ct = path === "/.well-known/oauth-protected-resource" ? "application/json"
+    : file.endsWith(".css") ? "text/css" : file.endsWith(".json") ? "application/json"
     : file.endsWith(".xml") ? "application/xml" : file.endsWith(".txt") ? "text/plain" : "text/html";
   return new Response(body, { status: 200, headers: { "Content-Type": ct, ETag: '"abc"', "Last-Modified": "Wed, 01 Jan 2025 00:00:00 GMT" } });
 }
@@ -269,6 +273,16 @@ for (const p of ["/worker.js", "/wrangler.jsonc", "/tests/seo_verify.py"])
   check(r.headers.get("Content-Type") === "application/json", "poppy content-type untouched");
   check(r.headers.get("x-markdown-tokens") === null, "poppy gains no token headers");
   check(r.headers.get("Vary") === null, "poppy gains no Vary");
+}
+// 14. same passthrough for the RFC 9728 metadata (extensionless path would
+//     satisfy the path gate, so the content gate is what protects it)
+{
+  const r = await get("/.well-known/oauth-protected-resource", "text/markdown");
+  const buf = Buffer.from(await r.arrayBuffer());
+  check(r.status === 200, "prm status 200 through worker");
+  check(buf.equals(readFileSync(join(ROOT, ".well-known/oauth-protected-resource"))), "prm bytes identical through worker");
+  check(r.headers.get("Content-Type") === "application/json", "prm content-type untouched");
+  check(r.headers.get("x-markdown-tokens") === null, "prm gains no token headers");
 }
 
 console.log(`\nmarkdown_pipeline: ${pass} passed, ${fail} failed`);

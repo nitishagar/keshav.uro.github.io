@@ -85,3 +85,9 @@
 # Personal Agent Protocol discovery (hourly freshness for agent clients)
 /.well-known/poppy.json
   Cache-Control: public, max-age=3600
+
+# RFC 9728 resource metadata: no authorization_servers = no issuer (spec 1.0 section 3.2).
+# Extensionless path has no JSON MIME by default, so set it explicitly.
+/.well-known/oauth-protected-resource
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
