@@ -1120,6 +1120,39 @@ def run(root: Path):
     S.check((root / "_headers").exists() and (root / "_redirects").exists(),
             "_headers/_redirects still present (parsed, not served)")
 
+    S.section("Poppy / discovery file (I1-I8)")
+    poppy_path = root / ".well-known" / "poppy.json"
+    S.check(poppy_path.exists(), "poppy.json exists at /.well-known/poppy.json")
+    poppy = None
+    if poppy_path.exists():
+        try:
+            poppy = json.loads(read(poppy_path))
+            S.check(True, "poppy.json parses as JSON")
+        except ValueError as e:
+            S.check(False, "poppy.json parses as JSON", str(e))
+    if poppy is not None:
+        S.check(poppy.get("protocol_version") == "1.0",
+                "poppy protocol_version is 1.0")
+        org = poppy.get("organization") or {}
+        S.check(org.get("name") == "Uro-Care — Dr. Keshav Agarwal"
+                and org.get("domain") == "uro-care.com"
+                and org.get("logo_uri") == "https://uro-care.com/favicon.svg",
+                "poppy organization name/domain/logo_uri exact")
+        S.check(poppy.get("web") == {} and "auth" not in poppy
+                and "apis" not in poppy and "agent" not in poppy,
+                "poppy is web-only (signed-out browsing, no auth/apis/agent)")
+        S.check("http://" not in json.dumps(poppy),
+                "poppy URLs are all HTTPS")
+    m = re.search(r'^/\.well-known/poppy\.json\s*\n((?:  .*\n)+)', headers, re.M)
+    S.check(m is not None and re.search(r'^  Cache-Control: public, max-age=3600\s*$',
+                                        m.group(1), re.M) is not None,
+            "_headers poppy.json block sets exact Cache-Control")
+    redirects = read(root / "_redirects")
+    S.check(not any(line.split() and line.split()[0].startswith("/.well-known")
+                    for line in redirects.splitlines()
+                    if line.strip() and not line.startswith("#")),
+            "no _redirects rule intercepts /.well-known/*")
+
     return S.summary()
 
 

@@ -83,7 +83,8 @@ function assetsFetch(input) {
     "/privacy": "privacy.html", "/hi/": "hi/index.html",
     "/hi/treatments": "hi/treatments.html",
     "/styles.css": "styles.css", "/banners.json": "banners.json",
-    "/llms.txt": "llms.txt", "/sitemap.xml": "sitemap.xml" };
+    "/llms.txt": "llms.txt", "/sitemap.xml": "sitemap.xml",
+    "/.well-known/poppy.json": ".well-known/poppy.json" };
   const file = map[path];
   if (!file || !existsSync(join(ROOT, file)))
     return new Response(readFileSync(join(ROOT, "404.html")), { status: 404, headers: { "Content-Type": "text/html" } });
@@ -258,6 +259,17 @@ for (const p of pages) {
 // 12. secrecy at ASSETS layer
 for (const p of ["/worker.js", "/wrangler.jsonc", "/tests/seo_verify.py"])
   check((await get(p, "text/markdown")).status === 404, `${p} -> 404`);
+// 13. poppy.json passes the real worker untouched (I7): non-HTML content
+//     gate returns ASSETS bytes verbatim even with Accept: text/markdown
+{
+  const r = await get("/.well-known/poppy.json", "text/markdown");
+  const buf = Buffer.from(await r.arrayBuffer());
+  check(r.status === 200, "poppy status 200 through worker");
+  check(buf.equals(readFileSync(join(ROOT, ".well-known/poppy.json"))), "poppy bytes identical through worker");
+  check(r.headers.get("Content-Type") === "application/json", "poppy content-type untouched");
+  check(r.headers.get("x-markdown-tokens") === null, "poppy gains no token headers");
+  check(r.headers.get("Vary") === null, "poppy gains no Vary");
+}
 
 console.log(`\nmarkdown_pipeline: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
